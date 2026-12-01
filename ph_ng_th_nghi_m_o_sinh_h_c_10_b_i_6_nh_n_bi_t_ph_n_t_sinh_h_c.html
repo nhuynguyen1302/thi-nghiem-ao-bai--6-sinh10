@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Phòng thí nghiệm ảo Sinh học 10 - Bài 6: Nhận biết phân tử sinh học</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #7c3aed;
+      --accent-light: #ede9fe;
+      --bg-page: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* Header tối ưu gọn đẹp trên điện thoại */
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #4338ca 100%);
+      color: #ffffff;
+      padding: 16px 16px 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .curriculum-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    header h1 {
+      font-size: clamp(1.05rem, 3.8vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      color: #e0f2fe;
+      margin-top: 3px;
+    }
+
+    /* Container chính */
+    main {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Tóm tắt quy trình SGK Kết nối tri thức */
+    .sgk-guide-toggle {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .sgk-guide-body {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      color: #1e293b;
+    }
+
+    .sgk-guide-body.open {
+      display: block;
+    }
+
+    .sgk-guide-body ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Layout Desktop vs Mobile cho bàn thí nghiệm */
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .lab-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Bàn thí nghiệm & Giá ống nghiệm */
+    .bench-area {
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      border-radius: var(--radius-md);
+      padding: 14px 8px 12px;
+      border: 1px solid #94a3b8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bench-instruction {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      left: 50%;
+      position: relative;
+      transform: translateX(-50%);
+    }
+
+    /* 5 ống nghiệm trên giá - vừa vặn 1 hàng trên màn hình điện thoại */
+    .tubes-rack {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      align-items: end;
+      padding: 6px 4px 0;
+      position: relative;
+    }
+
+    .tube-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      padding: 6px 2px 8px;
+      border-radius: 12px;
+      transition: transform 0.2s, background-color 0.2s;
+      position: relative;
+      user-select: none;
+    }
+
+    .tube-slot.selected {
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2.5px var(--primary), 0 6px 14px rgba(15, 118, 110, 0.22);
+      transform: translateY(-4px);
+    }
+
+    .tube-number {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #334155;
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .tube-slot.selected .tube-number {
+      background: var(--primary);
+    }
+
+    /* Ống nghiệm thủy tinh CSS chân thực */
+    .test-tube {
+      width: clamp(36px, 11vw, 48px);
+      height: clamp(128px, 30vw, 156px);
+      border: 2.5px solid rgba(255, 255, 255, 0.9);
+      border-top: none;
+      border-radius: 0 0 24px 24px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.35) 100%);
+      box-shadow: inset 0 -4px 8px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* Miệng ống nghiệm loe nhẹ */
+    .tube-rim {
+      width: clamp(42px, 12.2vw, 54px);
+      height: 5px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      z-index: 3;
+    }
+
+    /* Chất lỏng trong ống nghiệm */
+    .liquid-body {
+      width: 100%;
+      height: 46%;
+      background-color: rgba(226, 232, 240, 0.65);
+      transition: background-color 0.8s ease, height 0.5s ease;
+      position: relative;
+      border-radius: 0 0 20px 20px;
+    }
+
+    /* Bề mặt thoáng chất lỏng */
+    .liquid-body::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Lớp nhũ tương / kết tủa / váng dầu */
+    .precipitate-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      background: #c2410c;
+      border-radius: 0 0 20px 20px;
+      transition: height 0.9s ease, opacity 0.6s ease, background-color 0.6s ease;
+      opacity: 0;
+    }
+
+    .oil-top-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      background: rgba(250, 204, 21, 0.85);
+      transition: height 0.6s ease, opacity 0.6s ease;
+      opacity: 0;
+    }
+
+    /* Hiệu ứng sủi bọt khi đun cách thủy */
+    .bubbles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .bubbles.boiling {
+      opacity: 1;
+    }
+
+    .bubbles span {
+      position: absolute;
+      bottom: 4px;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      animation: rise 0.9s infinite ease-in;
+    }
+
+    .bubbles span:nth-child(1) { left: 22%; animation-delay: 0s; }
+    .bubbles span:nth-child(2) { left: 50%; animation-delay: 0.3s; width: 6px; height: 6px; }
+    .bubbles span:nth-child(3) { left: 74%; animation-delay: 0.6s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.9; }
+      100% { transform: translateY(-52px) scale(1.2); opacity: 0; }
+    }
+
+    /* Nhãn tên mẫu dưới chân ống nghiệm */
+    .tube-label {
+      margin-top: 7px;
+      text-align: center;
+      font-size: clamp(0.66rem, 2.3vw, 0.76rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tube-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .tube-status-dot.done {
+      background: var(--success);
+    }
+
+    .tube-status-dot.warn {
+      background: var(--warning);
+    }
+
+    /* Thanh gỗ giá đỡ ống nghiệm */
+    .rack-wood-bar {
+      height: 12px;
+      background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+      border-radius: 6px;
+      margin-top: -2px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Khu vực điều khiển thuốc thử & thao tác (To rõ cho ngón tay) */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .active-tube-banner {
+      background: #f8fafc;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .active-tube-banner strong {
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+
+    .active-tube-chemicals {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .reagent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .btn-reagent {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 11px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.15s ease;
+      min-height: 56px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .btn-reagent:active {
+      transform: scale(0.97);
+    }
+
+    .btn-reagent:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .reagent-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+
+    .btn-reagent-text strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .btn-reagent-text span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Hàng nút thao tác vật lí: Đun cách thủy, Lắc đều, Rửa ống */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr;
+      gap: 8px;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 48px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-heat {
+      background: linear-gradient(135deg, #ea580c, #dc2626);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-shake {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-wash {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    /* Hộp thông báo & Cảnh báo thao tác */
+    .feedback-banner {
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      font-size: 0.84rem;
+      border-left: 5px solid var(--primary);
+      background: #f0fdfa;
+      color: #0f172a;
+    }
+
+    .feedback-banner.warning {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: #78350f;
+    }
+
+    .feedback-banner.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .feedback-banner.success {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .feedback-banner strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.88rem;
+    }
+
+    /* Hộp giải thích nguyên lí phản ứng */
+    .principle-box {
+      background: #faf5ff;
+      border: 1px solid #d8b4fe;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.82rem;
+    }
+
+    .principle-box h4 {
+      color: #6b21a8;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Bảng ghi nhận kết quả thí nghiệm */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      min-width: 580px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-result {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .badge-positive {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-control {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* Phần 10 câu hỏi trắc nghiệm ôn tập */
+    .quiz-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .quiz-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      background: #ffffff;
+    }
+
+    .quiz-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .quiz-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .quiz-question {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: var(--text-main);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #ffffff;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .quiz-option input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .quiz-explain {
+      margin-top: 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .quiz-footer {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-grade {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-reset-all {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="curriculum-tag">SINH HỌC 10 • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</div>
+      <h1>Bài thực hành 6: Nhận biết một số phân tử sinh học</h1>
+      <p>Phòng thí nghiệm ảo di động: Nhận biết đường khử (Glucose), tinh bột, Lipid và Protein</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tóm tắt quy trình thực hành chuẩn SGK Kết nối tri thức -->
+    <section class="card" style="padding: 12px 14px;">
+      <button type="button" class="sgk-guide-toggle" onclick="toggleGuide()">
+        <span>📘 Hướng dẫn quy trình thí nghiệm chuẩn SGK (Bấm để xem/ẩn)</span>
+        <span id="guide-arrow">▼</span>
+      </button>
+      <div id="sgk-guide-body" class="sgk-guide-body">
+        <ul>
+          <li><strong>1. Nhận biết đường khử (Glucose):</strong> Nhỏ thuốc thử <strong>Benedict</strong> (màu xanh lam) vào ống nghiệm chứa dung dịch Glucose ➔ <strong>Đun cách thủy (đun nóng)</strong> 2–3 phút ➔ Xuất hiện kết tủa <strong>đỏ gạch</strong> (hoặc vàng/cam tùy nồng độ).</li>
+          <li><strong>2. Nhận biết tinh bột:</strong> Nhỏ vài giọt dung dịch <strong>Iodine (I₂/KI)</strong> (màu vàng nâu) vào ống chứa dung dịch tinh bột ➔ Chuyển ngay sang màu <strong>xanh tím đặc trưng</strong> (không cần đun nóng).</li>
+          <li><strong>3. Nhận biết Lipid (Dầu ăn):</strong> Cho <strong>cồn tuyệt đối (Ethanol)</strong> vào ống chứa dầu ăn và <strong>lắc đều</strong> để hòa tan hoàn toàn dầu ➔ Rót thêm <strong>nước cất</strong> vào ➔ Tạo <strong>nhũ tương màu trắng sữa đục</strong>.</li>
+          <li><strong>4. Nhận biết Protein (Albumin/Lòng trắng trứng):</strong> Nhỏ dung dịch <strong>NaOH loãng (10%)</strong> để tạo môi trường kiềm, sau đó nhỏ tiếp dung dịch <strong>CuSO₄ 1%</strong> (phản ứng Biuret) ➔ Xuất hiện phức chất màu <strong>tím / xanh tím</strong> đặc trưng.</li>
+          <li><strong>5. Ống đối chứng (Nước cất):</strong> Dùng để so sánh màu sắc tự nhiên của thuốc thử khi không có phân tử sinh học mục tiêu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Khu vực thực hành chính -->
+    <div class="lab-workspace">
+      <!-- Cột trái: Giá 5 ống nghiệm tương tác -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">🧪 Giá ống nghiệm mẫu thử</h2>
+          <span class="step-chip">Bước 1: Chạm chọn ống</span>
+        </div>
+
+        <div class="bench-area">
+          <div class="bench-instruction">👆 Chạm vào một ống nghiệm bên dưới để thao tác</div>
+
+          <div class="tubes-rack" id="tubes-rack">
+            <!-- 5 ống nghiệm được render bằng JS -->
+          </div>
+          <div class="rack-wood-bar"></div>
+        </div>
+
+        <!-- Hộp thông báo trạng thái & cảnh báo thao tác -->
+        <div id="feedback-banner" class="feedback-banner" style="margin-top: 12px;">
+          <strong id="fb-title">Đang chọn: Ống 1 – Dung dịch Glucose 5%</strong>
+          <span id="fb-text">Hãy chọn thuốc thử phù hợp ở bảng điều khiển để tiến hành nhận biết đường khử.</span>
+        </div>
+
+        <!-- Hộp giải thích nguyên lí hóa sinh -->
+        <div class="principle-box" style="margin-top: 10px;">
+          <h4>🧬 Nguyên lí phản ứng hóa sinh:</h4>
+          <p id="principle-text">
+            Đường khử (như Glucose) có nhóm chức aldehyde (-CHO) hoặc ketone tự do, khi đun nóng trong môi trường kiềm của thuốc thử Benedict sẽ khử ion Cu²⁺ (xanh lam) thành kết tủa Cu₂O màu đỏ gạch.
+          </p>
+        </div>
+      </section>
+
+      <!-- Cột phải: Bảng thuốc thử & dụng cụ thao tác -->
+      <section class="card controls-panel">
+        <div class="section-header" style="margin-bottom: 4px;">
+          <h2 class="section-title">🧫 Thuốc thử &amp; Thao tác</h2>
+          <span class="step-chip">Bước 2: Nhỏ thuốc thử</span>
+        </div>
+
+        <div class="active-tube-banner">
+          <div>
+            <strong id="selected-tube-name">Ống 1: Dung dịch Glucose</strong>
+            <div id="selected-tube-contents" class="active-tube-chemicals">Thành phần hiện có: Dung dịch Glucose 5%</div>
+          </div>
+          <button type="button" class="btn-reset-all" style="padding: 7px 11px; font-size: 0.76rem;" onclick="resetAllTubes()">🔄 Làm mới tất cả</button>
+        </div>
+
+        <!-- 6 nút thuốc thử to rõ dễ bấm trên điện thoại -->
+        <div class="reagent-grid">
+          <button type="button" class="btn-reagent" onclick="addReagent('benedict')">
+            <div class="reagent-icon" style="background: #dbeafe; color: #1d4ed8;">💧</div>
+            <div class="btn-reagent-text">
+              <strong>Thuốc thử Benedict</strong>
+              <span>Màu xanh lam (nhận biết đường khử)</span>
+            </div>
+          </button>
+
+          <button type="button" class="btn-reagent" onclick="addReagent('iodine')">
+            <div class="reagent-icon" style="background: #fef3c7; color: #b45309;">🧪</div>
+            <div class="btn-reagent-text">
+              <strong>Dung dịch Iodine</strong>
+              <span>Màu vàng nâu (nhận biết tinh bột)</span>
+            </div>
+          </button>
+
+          <button type="button" class="btn-reagent" onclick="addReagent('ethanol')">
+            <div class="reagent-icon" style="background: #f1f5f9; color: #334155;">🍶</div>
+            <div class="btn-reagent-text">
+              <strong>Cồn tuyệt đối (96°)</strong>
+              <span>Dung môi hòa tan Lipid</span>
+            </div>
+          </button>
+
+          <button type="button" class="btn-reagent" onclick="addReagent('water')">
+            <div class="reagent-icon" style="background: #e0f2fe; color: #0284c7;">💦</div>
+            <div class="btn-reagent-text">
+              <strong>Nước cất</strong>
+              <span>Tạo nhũ tương trắng sữa với Lipid</span>
+            </div>
+          </button>
+
+          <button type="button" class="btn-reagent" onclick="addReagent('naoh')">
+            <div class="reagent-icon" style="background: #f3e8ff; color: #7e22ce;">⚗️</div>
+            <div class="btn-reagent-text">
+              <strong>Dung dịch NaOH 10%</strong>
+              <span>Tạo môi trường kiềm (thử Biuret)</span>
+            </div>
+          </button>
+
+          <button type="button" class="btn-reagent" onclick="addReagent('cuso4')">
+            <div class="reagent-icon" style="background: #cffafe; color: #0e7490;">💎</div>
+            <div class="btn-reagent-text">
+              <strong>Dung dịch CuSO₄ 1%</strong>
+              <span>Tạo phức tím với liên kết peptide</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Hàng thao tác vật lí -->
+        <div class="action-row">
+          <button type="button" class="btn-action btn-heat" onclick="performAction('heat')">
+            <span>🔥 Đun cách thủy</span>
+          </button>
+          <button type="button" class="btn-action btn-shake" onclick="performAction('shake')">
+            <span>👋 Lắc đều ống</span>
+          </button>
+          <button type="button" class="btn-action btn-wash" onclick="washSelectedTube()">
+            <span>🚿 Rửa ống</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bảng ghi nhận kết quả thực hành -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">📋 Bảng ghi nhận kết quả thí nghiệm</h2>
+        <span id="progress-badge" class="step-chip">Hoàn thành: 0/5 ống</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Ống nghiệm</th>
+              <th>Thuốc thử &amp; Thao tác đã làm</th>
+              <th>Hiện tượng quan sát được</th>
+              <th>Kết luận</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody">
+            <!-- Tự động cập nhật bằng JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10 Câu hỏi trắc nghiệm ôn tập cuối bài -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">📝 Câu hỏi trắc nghiệm ôn tập Bài 6 (10 câu)</h2>
+        <span id="quiz-score-badge" class="step-chip">Điểm: -- / 10</span>
+      </div>
+
+      <div id="quiz-container" class="quiz-list"></div>
+
+      <div class="quiz-footer">
+        <div id="quiz-summary" style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">
+          Chọn đáp án cho 10 câu hỏi và nhấn nút Nộp bài để kiểm tra kết quả.
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-reset-all" onclick="resetQuiz()">🔄 Làm lại</button>
+          <button type="button" class="btn-grade" onclick="gradeQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. DỮ LIỆU 5 ỐNG NGHIỆM MẪU THỬ (CHUẨN BÀI 6 - KNTT)
+    // ==========================================
+    const initialTubes = [
+      {
+        id: 1,
+        shortName: 'Glucose',
+        fullName: 'Ống 1: Dung dịch Glucose 5%',
+        sampleDesc: 'Dung dịch Glucose 5% (Đường khử)',
+        baseColor: 'rgba(241, 245, 249, 0.72)',
+        principle: 'Đường khử (Glucose) có nhóm -CHO tự do, khi đun cách thủy với thuốc thử Benedict (chứa ion Cu²⁺ màu xanh lam) sẽ khử Cu²⁺ thành kết tủa đồng(I) oxide (Cu₂O) màu đỏ gạch.'
+      },
+      {
+        id: 2,
+        shortName: 'Tinh bột',
+        fullName: 'Ống 2: Hồ tinh bột 1%',
+        sampleDesc: 'Dung dịch hồ tinh bột 1% (Polysaccharide)',
+        baseColor: 'rgba(226, 232, 240, 0.82)',
+        principle: 'Các phân tử tinh bột (amylose) có cấu trúc xoắn lò xo hấp phụ các phân tử Iodine (I₂) vào bên trong lòng ống xoắn, tạo phức chất có màu xanh tím đặc trưng.'
+      },
+      {
+        id: 3,
+        shortName: 'Dầu ăn',
+        fullName: 'Ống 3: Dầu ăn (Lipid)',
+        sampleDesc: 'Dầu thực vật (Triglyceride - kị nước)',
+        baseColor: 'rgba(254, 240, 138, 0.85)',
+        principle: 'Lipid không tan trong nước nhưng tan tốt trong dung môi hữu cơ như cồn tuyệt đối (Ethanol). Khi thêm nước cất vào dung dịch dầu - cồn, lipid tách ra thành các giọt li ti lơ lửng tạo nhũ tương màu trắng sữa đục.'
+      },
+      {
+        id: 4,
+        shortName: 'Protein',
+        fullName: 'Ống 4: Lòng trắng trứng (Albumin)',
+        sampleDesc: 'Dung dịch lòng trắng trứng pha loãng (Protein)',
+        baseColor: 'rgba(248, 250, 252, 0.85)',
+        principle: 'Trong môi trường kiềm mạnh (NaOH), các liên kết peptide (-CO-NH-) trong phân tử Protein phản ứng với ion Cu²⁺ (từ CuSO₄) tạo thành phức chất Biuret có màu tím hoặc xanh tím đặc trưng.'
+      },
+      {
+        id: 5,
+        shortName: 'Nước cất',
+        fullName: 'Ống 5: Nước cất (Đối chứng)',
+        sampleDesc: 'Nước cất tinh khiết (Mẫu đối chứng)',
+        baseColor: 'rgba(224, 242, 254, 0.65)',
+        principle: 'Ống đối chứng chứa nước cất không có phân tử sinh học hữu cơ nên không tạo màu/kết tủa đặc trưng (giữ nguyên màu của thuốc thử), giúp loại trừ sai số do màu bản thân thuốc thử.'
+      }
+    ];
+
+    let tubesState = [];
+    let selectedTubeId = 1;
+
+    function initTubesState() {
+      tubesState = initialTubes.map(t => ({
+        ...t,
+        reagents: [],
+        heated: false,
+        shaken: false,
+        liquidColor: t.baseColor,
+        liquidHeight: 46,
+        precipitateHeight: 0,
+        precipitateColor: '#c2410c',
+        oilTopHeight: 0,
+        isBoiling: false,
+        status: 'pending', // 'pending' | 'warn' | 'done'
+        observation: 'Chưa tiến hành thí nghiệm',
+        conclusion: 'Chưa có kết luận'
+      }));
+    }
+
+    // ==========================================
+    // 2. XỬ LÝ LOGIC HÓA SINH & CẢNH BÁO THAO TÁC
+    // ==========================================
+    const reagentNames = {
+      benedict: 'Benedict',
+      iodine: 'Iodine',
+      ethanol: 'Cồn tuyệt đối',
+      water: 'Nước cất',
+      naoh: 'NaOH 10%',
+      cuso4: 'CuSO₄ 1%'
+    };
+
+    function selectTube(id) {
+      selectedTubeId = id;
+      const tube = getSelectedTube();
+      setFeedback(
+        'info',
+        `Đang chọn: ${tube.fullName}`,
+        tube.reagents.length === 0
+          ? 'Ống nghiệm đang chứa mẫu thử ban đầu. Hãy chọn thuốc thử phù hợp ở bảng bên cạnh.'
+          : `Đã thêm: ${tube.reagents.map(r => reagentNames[r]).join(' + ')}${tube.heated ? ' (Đã đun nóng)' : ''}.`
+      );
+      document.getElementById('principle-text').textContent = tube.principle;
+      renderAll();
+    }
+
+    function getSelectedTube() {
+      return tubesState.find(t => t.id === selectedTubeId);
+    }
+
+    function addReagent(reagentKey) {
+      const tube = getSelectedTube();
+
+      // Kiểm tra nếu đã thêm thuốc thử này rồi
+      if (tube.reagents.includes(reagentKey) && reagentKey !== 'water') {
+        setFeedback(
+          'warning',
+          '⚠️ Thuốc thử đã có sẵn trong ống!',
+          `Bạn đã nhỏ ${reagentNames[reagentKey]} vào ${tube.shortName} trước đó rồi. Hãy thực hiện bước tiếp theo hoặc bấm "Rửa ống" nếu muốn làm lại.`
+        );
+        return;
+      }
+
+      // Kiểm tra thao tác sai thứ tự hoặc dùng sai thuốc thử
+      // 1. Thử Biuret (NaOH + CuSO4): nếu nhỏ CuSO4 trước NaOH -> cảnh báo sai quy trình
+      if (reagentKey === 'cuso4' && !tube.reagents.includes('naoh')) {
+        tube.reagents.push('cuso4');
+        tube.liquidColor = 'rgba(186, 230, 253, 0.85)';
+        tube.liquidHeight = Math.min(72, tube.liquidHeight + 8);
+        tube.status = 'warn';
+        tube.observation = 'Dung dịch có màu xanh nhạt của CuSO₄, chưa tạo phức tím.';
+        setFeedback(
+          'danger',
+          '❌ Sai thứ tự thao tác phản ứng Biuret!',
+          'Phản ứng Biuret cần môi trường kiềm trước! Bạn phải nhỏ NaOH 10% trước rồi mới nhỏ CuSO₄ 1%. Hãy bấm "Rửa ống" và làm lại đúng thứ tự.'
+        );
+        renderAll();
+        return;
+      }
+
+      // 2. Thử nhũ tương Lipid: nếu cho nước trước khi hòa tan dầu bằng cồn
+      if (tube.id === 3 && reagentKey === 'water' && !tube.reagents.includes('ethanol')) {
+        tube.reagents.push('water');
+        tube.liquidColor = 'rgba(224, 242, 254, 0.7)';
+        tube.oilTopHeight = 18;
+        tube.liquidHeight = Math.min(75, tube.liquidHeight + 12);
+        tube.status = 'warn';
+        tube.observation = 'Dầu ăn không tan trong nước, nổi thành lớp váng vàng ở phía trên.';
+        setFeedback(
+          'warning',
+          '⚠️ Dầu ăn không tan trong nước!',
+          'Lipid kị nước nên nổi lên trên mặt nước. Theo SGK, bạn cần dùng Cồn tuyệt đối để hòa tan dầu ăn trước rồi mới nhỏ nước cất để tạo nhũ tương trắng sữa!'
+        );
+        renderAll();
+        return;
+      }
+
+      tube.reagents.push(reagentKey);
+      tube.liquidHeight = Math.min(76, tube.liquidHeight + 9);
+
+      evaluateTubeReaction(tube, `add_${reagentKey}`);
+      renderAll();
+    }
+
+    function performAction(actionType) {
+      const tube = getSelectedTube();
+
+      if (actionType === 'heat') {
+        if (tube.reagents.length === 0) {
+          setFeedback(
+            'warning',
+            '⚠️ Chưa có thuốc thử để đun!',
+            'Bạn chưa nhỏ thuốc thử nào vào ống nghiệm. Hãy nhỏ thuốc thử (ví dụ Benedict) trước khi đun cách thủy.'
+          );
+          return;
+        }
+
+        // Hiệu ứng sủi bọt đun cách thủy trong 1.3 giây
+        tube.heated = true;
+        tube.isBoiling = true;
+        renderAll();
+
+        setTimeout(() => {
+          tube.isBoiling = false;
+          evaluateTubeReaction(tube, 'heat');
+          renderAll();
+        }, 1300);
+
+        setFeedback(
+          'info',
+          '🔥 Đang đun cách thủy ống nghiệm...',
+          'Nhiệt độ nước sôi giúp cung cấp năng lượng hoạt hóa cho phản ứng khử đường diễn ra.'
+        );
+      } else if (actionType === 'shake') {
+        tube.shaken = true;
+        evaluateTubeReaction(tube, 'shake');
+        renderAll();
+      }
+    }
+
+    function evaluateTubeReaction(tube, trigger) {
+      const has = r => tube.reagents.includes(r);
+
+      // TRƯỜNG HỢP A: THUỐC THỬ BENEDICT (Nhận biết đường khử Glucose)
+      if (has('benedict')) {
+        if (!tube.heated) {
+          tube.liquidColor = 'rgba(59, 130, 246, 0.82)'; // Màu xanh lam đặc trưng của Benedict
+          tube.status = 'warn';
+          tube.observation = 'Dung dịch có màu xanh lam của thuốc thử Benedict (chưa đun nóng).';
+          setFeedback(
+            'warning',
+            '⚠️ Thiếu bước đun nóng (đun cách thủy)!',
+            'Ở nhiệt độ thường, thuốc thử Benedict không phản ứng với đường khử nên vẫn giữ nguyên màu xanh lam. Hãy bấm nút "🔥 Đun cách thủy" để quan sát hiện tượng!'
+          );
+          return;
+        } else {
+          // Đã đun nóng với Benedict
+          if (tube.id === 1) {
+            tube.liquidColor = 'rgba(234, 88, 12, 0.88)';
+            tube.precipitateHeight = 28;
+            tube.precipitateColor = '#9a3412';
+            tube.status = 'done';
+            tube.observation = 'Chuyển từ xanh lam ➔ xanh lục ➔ vàng cam và tạo kết tủa đỏ gạch ở đáy ống.';
+            tube.conclusion = 'Dương tính (+): Có đường khử (Glucose).';
+            setFeedback(
+              'success',
+              '✅ Thành công! Xuất hiện kết tủa đỏ gạch (Cu₂O)',
+              'Glucose đã khử ion Cu²⁺ trong thuốc thử Benedict khi đun nóng tạo kết tủa đỏ gạch đặc trưng.'
+            );
+          } else {
+            tube.liquidColor = 'rgba(59, 130, 246, 0.82)';
+            tube.precipitateHeight = 0;
+            tube.status = tube.id === 5 ? 'done' : 'warn';
+            tube.observation = 'Vẫn giữ nguyên màu xanh lam của thuốc thử Benedict sau khi đun nóng.';
+            tube.conclusion = tube.id === 5
+              ? 'Đối chứng âm tính (-): Không có đường khử.'
+              : 'Âm tính (-): Mẫu này không chứa đường khử.';
+            setFeedback(
+              tube.id === 5 ? 'info' : 'warning',
+              tube.id === 5 ? 'ℹ️ Ống đối chứng không đổi màu' : '⚠️ Không có phản ứng tạo kết tủa đỏ gạch',
+              `${tube.shortName} không phải là đường khử nên thuốc thử Benedict vẫn giữ nguyên màu xanh lam dù đã đun cách thủy.`
+            );
+          }
+          return;
+        }
+      }
+
+      // TRƯỜNG HỢP B: DUNG DỊCH IODINE (Nhận biết tinh bột)
+      if (has('iodine')) {
+        if (tube.heated) {
+          tube.liquidColor = 'rgba(217, 119, 6, 0.55)';
+          tube.status = 'warn';
+          tube.observation = 'Màu xanh tím bị nhạt/mất màu do nhiệt độ cao phá vỡ cấu trúc xoắn tinh bột.';
+          setFeedback(
+            'warning',
+            '⚠️ Lưu ý khi đun nóng tinh bột + Iodine!',
+            'Khi đun nóng, mạch xoắn amylose duỗi ra làm giải phóng phân tử Iodine nên màu xanh tím biến mất (khi để nguội màu sẽ xuất hiện lại). Thí nghiệm nhận biết tinh bột không cần đun nóng!'
+          );
+          return;
+        }
+
+        if (tube.id === 2) {
+          tube.liquidColor = 'rgba(49, 16, 104, 0.92)'; // Xanh tím đậm đặc trưng
+          tube.status = 'done';
+          tube.observation = 'Dung dịch chuyển ngay sang màu xanh tím đậm đặc trưng.';
+          tube.conclusion = 'Dương tính (+): Có tinh bột.';
+          setFeedback(
+            'success',
+            '✅ Thành công! Xuất hiện màu xanh tím đặc trưng',
+            'Các vòng xoắn của phân tử tinh bột đã hấp phụ Iodine tạo thành phức hợp màu xanh tím đậm.'
+          );
+        } else {
+          tube.liquidColor = 'rgba(217, 119, 6, 0.68)'; // Màu vàng nâu của Iodine pha loãng
+          tube.status = tube.id === 5 ? 'done' : 'warn';
+          tube.observation = 'Dung dịch có màu vàng nâu nhạt của dung dịch Iodine.';
+          tube.conclusion = tube.id === 5
+            ? 'Đối chứng âm tính (-): Không có tinh bột.'
+            : 'Âm tính (-): Không có tinh bột.';
+          setFeedback(
+            tube.id === 5 ? 'info' : 'warning',
+            'ℹ️ Không xuất hiện màu xanh tím',
+            `${tube.shortName} không chứa tinh bột nên dung dịch chỉ có màu vàng nâu của thuốc thử Iodine.`
+          );
+        }
+        return;
+      }
+
+      // TRƯỜNG HỢP C: CỒN TUYỆT ĐỐI + NƯỚC CẤT (Nhận biết Lipid)
+      if (has('ethanol')) {
+        if (!has('water')) {
+          if (tube.id === 3) {
+            tube.liquidColor = tube.shaken
+              ? 'rgba(254, 249, 195, 0.72)'
+              : 'rgba(254, 240, 138, 0.8)';
+            tube.oilTopHeight = tube.shaken ? 0 : 12;
+            tube.status = 'warn';
+            tube.observation = tube.shaken
+              ? 'Dầu ăn tan hoàn toàn trong cồn tuyệt đối tạo dung dịch đồng nhất trong suốt.'
+              : 'Dầu ăn đang hòa tan dần vào cồn tuyệt đối (hãy lắc đều hoặc nhỏ thêm nước cất).';
+            setFeedback(
+              'info',
+              '🍶 Bước tiếp theo: Nhỏ thêm Nước cất!',
+              'Dầu ăn đã hòa tan trong cồn tuyệt đối. Bây giờ hãy bấm nút "💦 Nước cất" để quan sát hiện tượng nhũ tương hóa!'
+            );
+          } else {
+            tube.liquidColor = 'rgba(241, 245, 249, 0.7)';
+            tube.status = 'warn';
+            tube.observation = 'Dung dịch trong suốt không màu.';
+            setFeedback(
+              'info',
+              'ℹ️ Đã thêm cồn tuyệt đối',
+              'Hãy thêm nước cất nếu bạn đang kiểm tra sự tạo nhũ tương của Lipid.'
+            );
+          }
+          return;
+        } else {
+          // Đã có cả cồn tuyệt đối + nước cất
+          if (tube.id === 3) {
+            tube.liquidColor = 'rgba(255, 255, 255, 0.96)';
+            tube.oilTopHeight = 0;
+            tube.precipitateHeight = 45;
+            tube.precipitateColor = 'rgba(248, 250, 252, 0.95)';
+            tube.status = 'done';
+            tube.observation = 'Xuất hiện lớp vẩn đục, chuyển toàn bộ dung dịch thành nhũ tương màu trắng sữa.';
+            tube.conclusion = 'Dương tính (+): Có Lipid (chất béo).';
+            setFeedback(
+              'success',
+              '✅ Thành công! Tạo nhũ tương màu trắng sữa đục',
+              'Khi thêm nước cất, các phân tử Lipid tách khỏi cồn thành vô số giọt nhỏ lơ lửng tán xạ ánh sáng tạo màu trắng sữa đặc trưng.'
+            );
+          } else {
+            tube.liquidColor = 'rgba(241, 245, 249, 0.72)';
+            tube.status = tube.id === 5 ? 'done' : 'warn';
+            tube.observation = 'Dung dịch trong suốt, không xuất hiện vẩn đục trắng sữa.';
+            tube.conclusion = tube.id === 5
+              ? 'Đối chứng âm tính (-): Không có Lipid.'
+              : 'Âm tính (-): Không có Lipid.';
+            setFeedback(
+              tube.id === 5 ? 'info' : 'warning',
+              'ℹ️ Không tạo nhũ tương trắng sữa',
+              `${tube.shortName} tan trong nước nên dung dịch vẫn trong suốt, chứng tỏ không chứa Lipid.`
+            );
+          }
+          return;
+        }
+      }
+
+      // TRƯỜNG HỢP D: PHẢN ỨNG BIURET (NaOH 10% + CuSO4 1% nhận biết Protein)
+      if (has('naoh')) {
+        if (!has('cuso4')) {
+          tube.liquidColor = 'rgba(241, 245, 249, 0.82)';
+          tube.status = 'warn';
+          tube.observation = 'Đã tạo môi trường kiềm với NaOH 10% (dung dịch không màu).';
+          setFeedback(
+            'info',
+            '⚗️ Bước tiếp theo: Nhỏ thêm CuSO₄ 1%!',
+            'Đã có môi trường kiềm NaOH. Hãy bấm nút "💎 Dung dịch CuSO₄ 1%" để thực hiện phản ứng màu Biuret!'
+          );
+          return;
+        } else {
+          if (tube.id === 4) {
+            tube.liquidColor = 'rgba(126, 34, 206, 0.86)'; // Màu tím / xanh tím đặc trưng
+            tube.status = 'done';
+            tube.observation = 'Dung dịch chuyển sang màu tím / xanh tím đặc trưng của phức chất Biuret.';
+            tube.conclusion = 'Dương tính (+): Có Protein (liên kết peptide).';
+            setFeedback(
+              'success',
+              '✅ Thành công! Xuất hiện màu tím đặc trưng (Phản ứng Biuret)',
+              'Các liên kết peptide trong phân tử Protein (Albumin) đã kết hợp với ion Cu²⁺ trong môi trường kiềm tạo phức chất màu tím.'
+            );
+          } else {
+            tube.liquidColor = 'rgba(56, 189, 248, 0.72)'; // Màu xanh lam nhạt của Cu(OH)2
+            tube.status = tube.id === 5 ? 'done' : 'warn';
+            tube.observation = 'Dung dịch có màu xanh lam nhạt của kết tủa Cu(OH)₂, không chuyển tím.';
+            tube.conclusion = tube.id === 5
+              ? 'Đối chứng âm tính (-): Không có Protein.'
+              : 'Âm tính (-): Không chứa Protein.';
+            setFeedback(
+              tube.id === 5 ? 'info' : 'warning',
+              'ℹ️ Không xuất hiện màu tím Biuret',
+              `${tube.shortName} không có các liên kết peptide nên chỉ tạo màu xanh lam nhạt của Cu(OH)₂ trong môi trường kiềm.`
+            );
+          }
+          return;
+        }
+      }
+
+      // Trường hợp chỉ nhỏ nước cất vào ống
+      if (has('water') && tube.reagents.length === 1) {
+        tube.observation = 'Pha loãng mẫu thử bằng nước cất, chưa có thuốc thử nhận biết.';
+        setFeedback(
+          'info',
+          '💦 Đã thêm nước cất',
+          'Bạn mới chỉ thêm nước cất. Hãy chọn thuốc thử hóa học đặc trưng cho từng loại phân tử sinh học.'
+        );
+      }
+    }
+
+    function washSelectedTube() {
+      const idx = tubesState.findIndex(t => t.id === selectedTubeId);
+      const base = initialTubes[idx];
+      tubesState[idx] = {
+        ...base,
+        reagents: [],
+        heated: false,
+        shaken: false,
+        liquidColor: base.baseColor,
+        liquidHeight: 46,
+        precipitateHeight: 0,
+        precipitateColor: '#c2410c',
+        oilTopHeight: 0,
+        isBoiling: false,
+        status: 'pending',
+        observation: 'Đã rửa sạch, sẵn sàng làm lại thí nghiệm',
+        conclusion: 'Chưa có kết luận'
+      };
+      setFeedback('info', `🚿 Đã rửa sạch ${base.fullName}`, 'Ống nghiệm đã được khôi phục mẫu thử ban đầu.');
+      renderAll();
+    }
+
+    function resetAllTubes() {
+      initTubesState();
+      selectedTubeId = 1;
+      setFeedback(
+        'info',
+        '🔄 Đã làm mới toàn bộ 5 ống nghiệm',
+        'Chạm vào từng ống nghiệm trên giá và chọn thuốc thử phù hợp để thực hành.'
+      );
+      renderAll();
+    }
+
+    function setFeedback(type, title, text) {
+      const banner = document.getElementById('feedback-banner');
+      banner.className = 'feedback-banner';
+      if (type === 'warning') banner.classList.add('warning');
+      if (type === 'danger') banner.classList.add('danger');
+      if (type === 'success') banner.classList.add('success');
+
+      document.getElementById('fb-title').textContent = title;
+      document.getElementById('fb-text').textContent = text;
+    }
+
+    function toggleGuide() {
+      const body = document.getElementById('sgk-guide-body');
+      const arrow = document.getElementById('guide-arrow');
+      body.classList.toggle('open');
+      arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+    }
+
+    // ==========================================
+    // 3. RENDER GIAO DIỆN ỐNG NGHIỆM & BẢNG KẾT QUẢ
+    // ==========================================
+    function renderAll() {
+      renderTubes();
+      renderActiveTubeInfo();
+      renderResultsTable();
+    }
+
+    function renderTubes() {
+      const rack = document.getElementById('tubes-rack');
+      rack.innerHTML = tubesState.map(tube => {
+        const isSelected = tube.id === selectedTubeId;
+        const dotClass = tube.status === 'done' ? 'done' : (tube.status === 'warn' ? 'warn' : '');
+        return `
+          <div class="tube-slot ${isSelected ? 'selected' : ''}" onclick="selectTube(${tube.id})" role="button" aria-label="${tube.fullName}">
+            <div class="tube-number">${tube.id}</div>
+            <div class="tube-rim"></div>
+            <div class="test-tube">
+              <div class="liquid-body" style="height: ${tube.liquidHeight}%; background-color: ${tube.liquidColor};">
+                <div class="oil-top-layer" style="height: ${tube.oilTopHeight}%; opacity: ${tube.oilTopHeight > 0 ? 1 : 0};"></div>
+                <div class="precipitate-layer" style="height: ${tube.precipitateHeight}%; background-color: ${tube.precipitateColor}; opacity: ${tube.precipitateHeight > 0 ? 0.92 : 0};"></div>
+                <div class="bubbles ${tube.isBoiling ? 'boiling' : ''}">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="tube-label">${tube.shortName}</div>
+            <div class="tube-status-dot ${dotClass}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActiveTubeInfo() {
+      const tube = getSelectedTube();
+      document.getElementById('selected-tube-name').textContent = tube.fullName;
+      const chemList = tube.reagents.map(r => reagentNames[r]);
+      if (tube.heated) chemList.push('🔥 Đã đun cách thủy');
+      if (tube.shaken) chemList.push('👋 Đã lắc đều');
+
+      document.getElementById('selected-tube-contents').textContent =
+        chemList.length > 0
+          ? `Đã thao tác: ${chemList.join(' + ')}`
+          : `Thành phần hiện có: ${tube.sampleDesc}`;
+    }
+
+    function renderResultsTable() {
+      const tbody = document.getElementById('results-tbody');
+      let completedCount = 0;
+
+      tbody.innerHTML = tubesState.map(tube => {
+        if (tube.status === 'done') completedCount++;
+        const ops = tube.reagents.map(r => reagentNames[r]);
+        if (tube.heated) ops.push('Đun cách thủy');
+        if (tube.shaken) ops.push('Lắc đều');
+
+        let badgeClass = 'badge-pending';
+        if (tube.status === 'done') {
+          badgeClass = tube.id === 5 ? 'badge-control' : 'badge-positive';
+        }
+
+        return `
+          <tr onclick="selectTube(${tube.id})" style="cursor: pointer; ${tube.id === selectedTubeId ? 'background: #f0fdfa;' : ''}">
+            <td><strong>Ống ${tube.id}: ${tube.shortName}</strong></td>
+            <td>${ops.length > 0 ? ops.join(' + ') : '<span style="color:#94a3b8;">Chưa nhỏ thuốc thử</span>'}</td>
+            <td>${tube.observation}</td>
+            <td><span class="badge-result ${badgeClass}">${tube.conclusion}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('progress-badge').textContent = `Hoàn thành: ${completedCount}/5 ống`;
+    }
+
+    // ==========================================
+    // 4. 10 CÂU HỎI TRẮC NGHIỆM ÔN TẬP BÀI 6 (KNTT)
+    // ==========================================
+    const quizQuestions = [
+      {
+        q: 'Câu 1: Thuốc thử nào được dùng để nhận biết đường khử (như Glucose) trong phòng thí nghiệm Sinh học 10?',
+        options: [
+          'A. Dung dịch Iodine (I₂/KI).',
+          'B. Thuốc thử Benedict (kèm đun cách thủy).',
+          'C. Cồn tuyệt đối và nước cất.',
+          'D. Dung dịch NaOH 10% và CuSO₄ 1%.'
+        ],
+        correct: 1,
+        explain: 'Thuốc thử Benedict chứa ion Cu²⁺, khi đun cách thủy với đường khử sẽ tạo kết tủa đỏ gạch Cu₂O.'
+      },
+      {
+        q: 'Câu 2: Hiện tượng đặc trưng khi đun nóng dung dịch Glucose với thuốc thử Benedict là gì?',
+        options: [
+          'A. Dung dịch chuyển sang màu xanh tím đậm.',
+          'B. Tạo nhũ tương màu trắng sữa đục.',
+          'C. Chuyển từ xanh lam sang xanh lục, vàng cam và tạo kết tủa đỏ gạch.',
+          'D. Xuất hiện phức chất màu tím đặc trưng.'
+        ],
+        correct: 2,
+        explain: 'Ion Cu²⁺ (xanh lam) bị khử thành Cu₂O không tan có màu vàng cam đến đỏ gạch lắng xuống đáy ống.'
+      },
+      {
+        q: 'Câu 3: Để nhận biết tinh bột, người ta nhỏ dung dịch Iodine vào mẫu thử. Hiện tượng quan sát được ở nhiệt độ phòng là:',
+        options: [
+          'A. Dung dịch chuyển sang màu xanh tím đặc trưng.',
+          'B. Xuất hiện kết tủa đỏ gạch.',
+          'C. Tạo lớp váng màu vàng nổi lên trên.',
+          'D. Dung dịch sủi bọt khí mạnh.'
+        ],
+        correct: 0,
+        explain: 'Cấu trúc xoắn của tinh bột hấp phụ phân tử Iodine tạo màu xanh tím đặc trưng ngay ở nhiệt độ thường.'
+      },
+      {
+        q: 'Câu 4: Trong thí nghiệm nhận biết Lipid (dầu ăn), vai trò của cồn tuyệt đối (Ethanol) là gì?',
+        options: [
+          'A. Nhuộm màu đỏ cho các giọt Lipid.',
+          'B. Hòa tan hoàn toàn Lipid trước khi cho nước cất vào tạo nhũ tương.',
+          'C. Thủy phân Lipid thành glycerol và acid béo.',
+          'D. Tạo môi trường kiềm cho phản ứng Biuret.'
+        ],
+        correct: 1,
+        explain: 'Lipid không tan trong nước nhưng tan trong dung môi hữu cơ (cồn tuyệt đối), sau đó thêm nước cất sẽ tách ra tạo nhũ tương trắng sữa.'
+      },
+      {
+        q: 'Câu 5: Khi nhỏ nước cất vào ống nghiệm chứa dầu ăn đã hòa tan trong cồn tuyệt đối, hiện tượng gì sẽ xảy ra?',
+        options: [
+          'A. Xuất hiện kết tủa đỏ gạch.',
+          'B. Dung dịch chuyển sang màu xanh tím.',
+          'C. Tạo nhũ tương vẩn đục màu trắng sữa.',
+          'D. Dung dịch tách thành hai lớp trong suốt.'
+        ],
+        correct: 2,
+        explain: 'Các hạt Lipid li ti phân tán trong hỗn hợp cồn - nước tán xạ ánh sáng tạo màu trắng sữa đục.'
+      },
+      {
+        q: 'Câu 6: Phản ứng Biuret dùng để nhận biết phân tử sinh học nào?',
+        options: [
+          'A. Đường đôi (Sucrose).',
+          'B. Tinh bột.',
+          'C. Lipid (Chất béo).',
+          'D. Protein.'
+        ],
+        correct: 3,
+        explain: 'Phản ứng Biuret nhận biết các liên kết peptide (-CO-NH-) có trong phân tử Protein.'
+      },
+      {
+        q: 'Câu 7: Trình tự nhỏ hóa chất đúng để thực hiện phản ứng Biuret nhận biết Protein là:',
+        options: [
+          'A. Nhỏ CuSO₄ 1% trước, sau đó nhỏ NaOH 10%.',
+          'B. Nhỏ NaOH 10% để tạo môi trường kiềm trước, sau đó nhỏ CuSO₄ 1%.',
+          'C. Nhỏ Benedict trước, sau đó nhỏ Iodine.',
+          'D. Nhỏ cồn tuyệt đối trước, sau đó đun cách thủy.'
+        ],
+        correct: 1,
+        explain: 'Phản ứng Biuret chỉ xảy ra trong môi trường kiềm nên phải cho NaOH loãng vào trước rồi mới nhỏ CuSO₄ 1%.'
+      },
+      {
+        q: 'Câu 8: Màu sắc đặc trưng thu được khi cho lòng trắng trứng (Albumin) phản ứng với NaOH loãng và CuSO₄ 1% là:',
+        options: [
+          'A. Màu đỏ gạch.',
+          'B. Màu vàng nâu.',
+          'C. Màu tím / xanh tím.',
+          'D. Màu trắng sữa.'
+        ],
+        correct: 2,
+        explain: 'Ion Cu²⁺ liên kết với các nguyên tử Nitrogen trong liên kết peptide tạo phức chất Biuret màu tím.'
+      },
+      {
+        q: 'Câu 9: Nếu học sinh nhỏ thuốc thử Benedict vào ống nghiệm chứa Glucose nhưng QUÊN bước đun cách thủy thì hiện tượng quan sát được là gì?',
+        options: [
+          'A. Vẫn xuất hiện kết tủa đỏ gạch ngay lập tức.',
+          'B. Dung dịch vẫn giữ nguyên màu xanh lam của thuốc thử Benedict.',
+          'C. Dung dịch chuyển sang màu tím.',
+          'D. Tạo nhũ tương trắng sữa.'
+        ],
+        correct: 1,
+        explain: 'Phản ứng khử Cu²⁺ bởi đường khử cần năng lượng nhiệt (đun cách thủy); ở nhiệt độ thường dung dịch giữ nguyên màu xanh lam.'
+      },
+      {
+        q: 'Câu 10: Mục đích của việc bố trí thêm ống nghiệm chứa nước cất trong bài thực hành nhận biết các phân tử sinh học là gì?',
+        options: [
+          'A. Để rửa sạch các ống nghiệm khác.',
+          'B. Làm ống đối chứng để so sánh màu sắc khi không có phân tử sinh học cần tìm.',
+          'C. Để pha loãng tất cả các thuốc thử.',
+          'D. Để chứng minh nước cất chứa nhiều khoáng chất.'
+        ],
+        correct: 1,
+        explain: 'Ống đối chứng giúp học sinh phân biệt màu tự nhiên của thuốc thử với màu đặc trưng do phản ứng dương tính tạo ra.'
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizQuestions.map((item, idx) => `
+        <div class="quiz-item" id="q-item-${idx}">
+          <div class="quiz-question">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, optIdx) => `
+              <label class="quiz-option">
+                <input type="radio" name="quiz_${idx}" value="${optIdx}">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="quiz-explain" id="q-exp-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      let missing = 0;
+
+      quizQuestions.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="quiz_${idx}"]:checked`);
+        const box = document.getElementById(`q-item-${idx}`);
+        const exp = document.getElementById(`q-exp-${idx}`);
+
+        box.classList.remove('correct', 'wrong');
+        exp.style.display = 'block';
+
+        if (!chosen) {
+          missing++;
+          box.classList.add('wrong');
+          exp.style.color = '#dc2626';
+          exp.textContent = `⚠️ Chưa chọn đáp án. Đáp án đúng: ${item.options[item.correct]} — ${item.explain}`;
+        } else if (parseInt(chosen.value, 10) === item.correct) {
+          score++;
+          box.classList.add('correct');
+          exp.style.color = '#16a34a';
+          exp.textContent = `✅ Chính xác! ${item.explain}`;
+        } else {
+          box.classList.add('wrong');
+          exp.style.color = '#dc2626';
+          exp.textContent = `❌ Chưa đúng. Đáp án đúng: ${item.options[item.correct]} — ${item.explain}`;
+        }
+      });
+
+      document.getElementById('quiz-score-badge').textContent = `Điểm: ${score} / 10`;
+      const summary = document.getElementById('quiz-summary');
+      if (score >= 9) {
+        summary.textContent = `🎉 Tuyệt vời (${score}/10 điểm)! Em đã thành thạo phương pháp nhận biết các phân tử sinh học.`;
+      } else if (score >= 7) {
+        summary.textContent = `👍 Khá tốt (${score}/10 điểm)! Xem lại giải thích ở các câu sai để nắm chắc kiến thức nhé.`;
+      } else {
+        summary.textContent = `📘 Đạt ${score}/10 điểm${missing > 0 ? ` (còn ${missing} câu chưa chọn)` : ''}. Em hãy thực hành lại trên 5 ống nghiệm rồi làm lại bài nhé!`;
+      }
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('quiz-score-badge').textContent = 'Điểm: -- / 10';
+      document.getElementById('quiz-summary').textContent = 'Chọn đáp án cho 10 câu hỏi và nhấn nút Nộp bài để kiểm tra kết quả.';
+    }
+
+    // Khởi tạo phòng thí nghiệm ảo
+    window.onload = function () {
+      initTubesState();
+      renderAll();
+      renderQuiz();
+    };
+  </script>
+</body>
+</html>
